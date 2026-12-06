@@ -2,6 +2,7 @@ export { mockExchangeRequests } from './exchange-requests';
 export { mockFeedback } from './feedback';
 export { mockLearningPlans } from './learning-plans';
 export { mockMilestones } from './milestones';
+export { mockRecommendations } from './recommendations';
 export { mockSessions } from './sessions';
 export { mockSkills } from './skills';
 export { mockTasks } from './tasks';

@@ -1,4 +1,5 @@
 export type SkillLevel = 'beginner' | 'intermediate' | 'advanced';
+export type SessionPreference = 'Online' | 'Offline' | 'Both';
 
 export interface User {
   id: string;

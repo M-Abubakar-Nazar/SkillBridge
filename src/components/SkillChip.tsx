@@ -8,11 +8,30 @@ export interface SkillChipProps {
   level?: string;
   selected?: boolean;
   onPress?: () => void;
+  tone?: 'default' | 'teaching' | 'learning';
 }
 
-export function SkillChip({ skill, level, selected = false, onPress }: SkillChipProps) {
+export function SkillChip({
+  skill,
+  level,
+  selected = false,
+  onPress,
+  tone = 'default',
+}: SkillChipProps) {
   const label = typeof skill === 'string' ? skill : skill.name;
   const skillLevel = level ?? (typeof skill === 'string' ? undefined : skill.level);
+  const toneChipStyle =
+    tone === 'teaching'
+      ? styles.teachingChip
+      : tone === 'learning'
+        ? styles.learningChip
+        : undefined;
+  const toneLabelStyle =
+    tone === 'teaching'
+      ? styles.teachingLabel
+      : tone === 'learning'
+        ? styles.learningLabel
+        : undefined;
 
   return (
     <Pressable
@@ -23,12 +42,15 @@ export function SkillChip({ skill, level, selected = false, onPress }: SkillChip
       onPress={onPress}
       style={({ pressed }) => [
         styles.chip,
+        toneChipStyle,
         selected && styles.selectedChip,
         pressed && onPress && styles.pressed,
       ]}>
-      <Text style={[styles.label, selected && styles.selectedLabel]}>{label}</Text>
+      <Text style={[styles.label, toneLabelStyle, selected && styles.selectedLabel]}>{label}</Text>
       {skillLevel ? (
-        <Text style={[styles.level, selected && styles.selectedLabel]}>{skillLevel}</Text>
+        <Text style={[styles.level, toneLabelStyle, selected && styles.selectedLabel]}>
+          {skillLevel}
+        </Text>
       ) : null}
     </Pressable>
   );
@@ -50,10 +72,24 @@ const styles = StyleSheet.create({
     borderColor: Colors.light.primary,
     backgroundColor: Colors.light.primary,
   },
+  teachingChip: {
+    borderColor: '#BBF7D0',
+    backgroundColor: '#F0FDF4',
+  },
+  learningChip: {
+    borderColor: '#DDD6FE',
+    backgroundColor: '#F5F3FF',
+  },
   label: {
     color: Colors.light.primary,
     fontSize: 13,
     fontWeight: '600',
+  },
+  teachingLabel: {
+    color: '#15803D',
+  },
+  learningLabel: {
+    color: '#6D28D9',
   },
   selectedLabel: {
     color: Colors.light.onPrimary,

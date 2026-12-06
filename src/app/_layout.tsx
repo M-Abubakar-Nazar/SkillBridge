@@ -17,6 +17,7 @@ export default function RootLayout() {
         <Stack.Screen name="signup" />
         <Stack.Screen name="profile-setup" />
         <Stack.Screen name="discover" />
+        <Stack.Screen name="partner/[id]" />
         <Stack.Screen name="(tabs)" />
       </Stack>
     </ThemeProvider>
