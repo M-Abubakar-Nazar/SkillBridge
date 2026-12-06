@@ -19,6 +19,7 @@ export default function RootLayout() {
         <Stack.Screen name="discover" />
         <Stack.Screen name="partner/[id]" />
         <Stack.Screen name="workspace/[id]" />
+        <Stack.Screen name="portfolio" />
         <Stack.Screen name="(tabs)" />
       </Stack>
     </ThemeProvider>

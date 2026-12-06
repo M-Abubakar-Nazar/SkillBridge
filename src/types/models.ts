@@ -79,7 +79,7 @@ export interface Session {
   notes?: string;
 }
 
-export type TaskStatus = 'todo' | 'in_progress' | 'done';
+export type TaskStatus = 'todo' | 'in_progress' | 'submitted' | 'done';
 
 export interface SkillBridgeTask {
   id: string;
@@ -89,6 +89,8 @@ export interface SkillBridgeTask {
   status: TaskStatus;
   dueDate: string;
   completedAt?: string;
+  submittedAt?: string;
+  submittedText?: string;
 }
 
 export interface Feedback {

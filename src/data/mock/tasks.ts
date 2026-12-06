@@ -15,8 +15,11 @@ export const mockTasks: SkillBridgeTask[] = [
     learningPlanId: 'plan-alex-photography',
     title: 'Photograph a subject in natural light',
     description: 'Capture the same subject at two different times of day.',
-    status: 'in_progress',
+    status: 'submitted',
     dueDate: '2026-12-07',
+    submittedAt: '2026-12-05',
+    submittedText:
+      'I photographed the same subject in soft morning light and late afternoon light. The morning set kept more even detail, and I am comparing edits next.',
   },
   {
     id: 'task-figma-1',

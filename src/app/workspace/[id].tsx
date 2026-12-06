@@ -182,6 +182,7 @@ function milestoneLabel(status: Milestone['status']) {
 
 function taskStatusLabel(status: SkillBridgeTask['status']) {
   if (status === 'done') return 'Completed';
+  if (status === 'submitted') return 'Submitted';
   if (status === 'in_progress') return 'In Progress';
   return 'Pending';
 }
@@ -367,6 +368,15 @@ export default function LearningWorkspaceScreen() {
     router.replace('/discover');
   }
 
+  function goToPortfolio() {
+    if (!workspace) return;
+
+    router.push({
+      pathname: '/portfolio',
+      params: { userId: workspace.learner.id, planId: workspace.plan.id },
+    });
+  }
+
   return (
     <SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}>
       <ScrollView
@@ -375,7 +385,9 @@ export default function LearningWorkspaceScreen() {
         showsVerticalScrollIndicator={false}>
         <View style={styles.content}>
           <AppHeader
+            actionLabel={workspace ? 'Progress Portfolio' : undefined}
             backLabel="Back to Discover"
+            onActionPress={goToPortfolio}
             onBackPress={goToDiscover}
             subtitle="Plan your next steps, sessions, and practice work."
             title="Learning Workspace"
@@ -556,7 +568,10 @@ export default function LearningWorkspaceScreen() {
                 {workspace.tasks.length > 0 ? (
                   <View style={styles.itemList}>
                     {workspace.tasks.map((task) => {
-                      const work = taskWork[task.id] ?? { draft: '' };
+                      const work = taskWork[task.id] ?? {
+                        draft: task.submittedText ?? '',
+                        submittedText: task.submittedText,
+                      };
 
                       return (
                         <View key={task.id} style={styles.itemCard}>
