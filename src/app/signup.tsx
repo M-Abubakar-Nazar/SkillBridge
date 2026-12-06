@@ -43,7 +43,7 @@ export default function SignupScreen() {
     setErrors(nextErrors);
     if (Object.values(nextErrors).some(Boolean)) return;
 
-    router.replace('/home');
+    router.replace('/profile-setup');
   }
 
   return (
