@@ -1,6 +1,17 @@
-# Welcome to your Expo app 👋
+# SkillBridge
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+SkillBridge is a goal-based peer-to-peer skill exchange app built with React Native and Expo Router. The current codebase contains the frontend foundation; the product screens are still to be implemented.
+
+## Project foundation
+
+- Shared UI components live in `src/components/shared`.
+- Theme colors, spacing, and radii are centralized in `src/constants/theme.ts`.
+- Entity types are defined in `src/types`.
+- Static sample records are in `src/data/mock`.
+- Service contracts and mock implementations are in `src/services`.
+- Expo Router currently uses the existing `index` and `explore` tab routes in `src/app`.
+
+The mock services are replaceable adapters. No backend or external service is configured.
 
 ## Get started
 
