@@ -35,6 +35,7 @@ export function Button({
     <Pressable
       {...pressableProps}
       accessibilityRole="button"
+      accessibilityLabel={pressableProps.accessibilityLabel ?? title}
       accessibilityState={{ disabled: isDisabled, busy: loading }}
       disabled={isDisabled}
       style={({ pressed }) => [

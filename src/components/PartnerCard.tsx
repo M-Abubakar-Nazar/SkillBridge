@@ -9,7 +9,7 @@ import {
 
 import { Colors, Radius, Spacing } from '@/constants/theme';
 import type { Skill, User } from '@/types';
-import { SkillChip } from './skill-chip';
+import { SkillChip } from './SkillChip';
 
 export interface PartnerCardProps {
   user: User;

@@ -4,11 +4,11 @@ SkillBridge is a goal-based peer-to-peer skill exchange app built with React Nat
 
 ## Project foundation
 
-- Shared UI components live in `src/components/shared`.
+- Reusable UI components live in `src/components` (`Button`, `Input`, `SkillChip`, `PartnerCard`, `AppHeader`, and `ProgressCard`).
 - Theme colors, spacing, and radii are centralized in `src/constants/theme.ts`.
 - Entity types are defined in `src/types`.
-- Static sample records are in `src/data/mock`.
-- Service contracts and mock implementations are in `src/services`.
+- Static sample records are grouped in `src/data/mock`, by entity, so additional mock types can be added when needed.
+- Service contracts and mock implementations are separated in `src/services`; adapters cover the mock collections without backend dependencies.
 - Expo Router currently uses the existing `index` and `explore` tab routes in `src/app`.
 
 The mock services are replaceable adapters. No backend or external service is configured.

@@ -13,7 +13,10 @@ export function SkillChip({ skill, level }: SkillChipProps) {
   const skillLevel = level ?? (typeof skill === 'string' ? undefined : skill.level);
 
   return (
-    <View style={styles.chip}>
+    <View
+      accessibilityLabel={skillLevel ? `${label}, ${skillLevel}` : label}
+      accessibilityRole="text"
+      style={styles.chip}>
       <Text style={styles.label}>{label}</Text>
       {skillLevel ? <Text style={styles.level}>{skillLevel}</Text> : null}
     </View>

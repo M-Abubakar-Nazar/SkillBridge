@@ -27,7 +27,9 @@ export function AppHeader({
         </Pressable>
       ) : null}
       <View style={styles.titleGroup}>
-        <Text style={styles.title}>{title}</Text>
+        <Text accessibilityRole="header" style={styles.title}>
+          {title}
+        </Text>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
       </View>
       {actionLabel && onActionPress ? (
