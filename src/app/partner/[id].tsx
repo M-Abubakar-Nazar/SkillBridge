@@ -7,7 +7,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { Button } from '@/components/Button';
 import { SkillChip } from '@/components/SkillChip';
 import { Colors, Radius, Spacing } from '@/constants/theme';
-import { mockRecommendations } from '@/data/mock';
+import { mockLearningPlans, mockRecommendations } from '@/data/mock';
 import { mockSkillBridgeServices } from '@/services';
 import type { SessionPreference, Skill, User } from '@/types';
 
@@ -131,6 +131,9 @@ export default function PartnerDetailsScreen() {
   const routeState: LoadState =
     loadState.partnerId === partnerId ? loadState : { status: 'loading', partnerId };
   const partner = routeState.status === 'loaded' ? routeState.profile : undefined;
+  const learningPlan = partner
+    ? mockLearningPlans.find((plan) => plan.partnerId === partner.user.id)
+    : undefined;
   const requestIsSending =
     partner !== undefined &&
     requestState?.partnerId === partner.user.id &&
@@ -254,6 +257,19 @@ export default function PartnerDetailsScreen() {
                 onPress={handleSendRequest}
                 title={requestIsSent ? 'Request Sent' : 'Send Exchange Request'}
               />
+              {requestIsSent && learningPlan ? (
+                <Button
+                  fullWidth
+                  onPress={() =>
+                    router.push({
+                      pathname: '/workspace/[id]',
+                      params: { id: learningPlan.id },
+                    })
+                  }
+                  title="Open Learning Workspace"
+                  variant="secondary"
+                />
+              ) : null}
             </View>
           )}
         </View>

@@ -8,6 +8,7 @@ export const mockSessions: Session[] = [
     scheduledAt: '2026-11-16T16:00:00.000Z',
     durationMinutes: 45,
     status: 'completed',
+    mode: 'Offline',
     location: 'Campus library',
     notes: 'Practiced framing and the rule of thirds.',
   },
@@ -18,6 +19,7 @@ export const mockSessions: Session[] = [
     scheduledAt: '2026-12-08T17:00:00.000Z',
     durationMinutes: 60,
     status: 'scheduled',
+    mode: 'Offline',
     location: 'Student commons',
   },
   {
@@ -27,6 +29,7 @@ export const mockSessions: Session[] = [
     scheduledAt: '2026-12-10T14:30:00.000Z',
     durationMinutes: 45,
     status: 'scheduled',
+    mode: 'Online',
     location: 'Online, shared workspace',
   },
 ];

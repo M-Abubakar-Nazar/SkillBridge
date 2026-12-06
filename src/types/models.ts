@@ -1,5 +1,6 @@
 export type SkillLevel = 'beginner' | 'intermediate' | 'advanced';
 export type SessionPreference = 'Online' | 'Offline' | 'Both';
+export type SessionMode = 'Online' | 'Offline';
 
 export interface User {
   id: string;
@@ -73,6 +74,7 @@ export interface Session {
   scheduledAt: string;
   durationMinutes: number;
   status: SessionStatus;
+  mode?: SessionMode;
   location: string;
   notes?: string;
 }
