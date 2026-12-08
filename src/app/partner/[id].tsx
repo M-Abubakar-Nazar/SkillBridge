@@ -157,7 +157,7 @@ export default function PartnerDetailsScreen() {
   }
 
   function goToDiscover() {
-    router.replace('/discover');
+    router.replace('/(tabs)/home');
   }
 
   return (

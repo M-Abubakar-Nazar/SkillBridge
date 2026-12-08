@@ -115,7 +115,7 @@ export default function ProfileSetupScreen() {
 
     setIsSaving(true);
     await new Promise<void>((resolve) => setTimeout(resolve, 450));
-    router.replace('/discover');
+    router.replace('/(tabs)/home');
   }
 
   return (

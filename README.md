@@ -1,6 +1,6 @@
 # SkillBridge
 
-SkillBridge is a goal-based peer-to-peer skill exchange app built with React Native and Expo Router. The current codebase contains the frontend foundation; the product screens are still to be implemented.
+SkillBridge is a goal-based peer-to-peer skill exchange app built with React Native and Expo Router. The current deliverable is a frontend prototype with interactive screens and seeded mock data; it does not use a backend.
 
 ## Project foundation
 
@@ -9,9 +9,10 @@ SkillBridge is a goal-based peer-to-peer skill exchange app built with React Nat
 - Entity types are defined in `src/types`.
 - Static sample records are grouped in `src/data/mock`, by entity, so additional mock types can be added when needed.
 - Service contracts and mock implementations are separated in `src/services`; adapters cover the mock collections without backend dependencies.
-- Expo Router currently uses the existing `index` and `explore` tab routes in `src/app`.
+- Expo Router screens cover login, signup, profile setup, partner discovery, partner details, a learning workspace, and a progress portfolio.
+- The native and web app tabs open Discover and the Progress Portfolio.
 
-The mock services are replaceable adapters. No backend or external service is configured.
+The mock services are replaceable adapters. Form submissions and learning updates are local prototype interactions; they do not persist between screens or app launches. No backend or external service is configured.
 
 ## Get started
 

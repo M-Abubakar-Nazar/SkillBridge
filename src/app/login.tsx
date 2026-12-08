@@ -34,7 +34,7 @@ export default function LoginScreen() {
 
     if (nextEmailError || nextPasswordError) return;
 
-    router.replace('/home');
+    router.replace('/(tabs)/home');
   }
 
   function handleForgotPassword() {

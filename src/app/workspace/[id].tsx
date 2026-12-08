@@ -365,7 +365,7 @@ export default function LearningWorkspaceScreen() {
   }
 
   function goToDiscover() {
-    router.replace('/discover');
+    router.replace('/(tabs)/home');
   }
 
   function goToPortfolio() {
